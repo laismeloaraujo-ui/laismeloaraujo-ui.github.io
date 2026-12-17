@@ -287,12 +287,15 @@ h2{font-size:clamp(28px,3.6vw,44px);font-weight:700}
   .faixa{overflow-x:auto}
 }
 
-/* capa sem fundo */
-.capa-foto{width:min(470px,100%)}
-.quadro{aspect-ratio:1200/1332;border:0;background:none;box-shadow:none;transform:none;border-radius:0}
-.quadro::before{content:"";position:absolute;left:4%;right:4%;top:16%;bottom:0;background:var(--oliva-claro);border-radius:999px 999px 28px 28px}
-.quadro>img{position:relative;object-fit:contain;border-radius:0 0 28px 28px}
-@media (max-width:520px){.capa-foto{width:92%}}
+/* foto sorrindo no fim (Contato) */
+.final-foto{position:relative;width:min(440px,100%);aspect-ratio:1200/1332;justify-self:center}
+@media (min-width:961px){
+  .contato-in:has(.final-foto){align-items:center}
+  .contato-in:has(.final-foto) .cont-b{grid-column:1/-1}
+  .contato-in:has(.final-foto) .duvidas{grid-template-columns:repeat(4,1fr)}
+}
+.final-foto::before{content:"";position:absolute;left:4%;right:4%;top:16%;bottom:0;background:var(--oliva-claro);border-radius:999px 999px 28px 28px}
+.final-foto img{position:relative;width:100%;height:100%;object-fit:contain;border-radius:0 0 28px 28px}
 </style>
 </head>
 <body>
@@ -628,6 +631,7 @@ function montar(D){
         '<div class="botoes">'+botaoPrincipal+'<a class="btn btn-sec" href="'+esc(linkInsta)+'" target="_blank" rel="noopener">'+IC.insta+'@'+esc(D.instagram)+'</a></div>'+
         form+
       '</div>'+
+      (D.fotoFinal ? '<div class="final-foto"><img src="'+esc(D.fotoFinal)+'" alt="'+esc(tr("Foto de ") + D.nome)+'"></div>' : '')+
       '<div class="cont-b"><h3>'+tr("Dúvidas rápidas")+'</h3><div class="duvidas">'+D.duvidas.map(function(d){
         return '<div class="duv"><b>'+esc(tr(d.pergunta))+'</b><p>'+esc(tr(d.resposta))+'</p></div>';
       }).join("")+'</div></div>'+
@@ -730,8 +734,9 @@ var DADOS = {
     { numero: "5 dias", texto: "de prazo de entrega" }
   ],
 
-  fotoCapa: "midia/capa-sem-fundo.webp",           // retrato da capa
+  fotoCapa: "midia/capa-fundo-claro.jpg",           // retrato da capa
   fotoSobre: "midia/sobre-vestido.jpg",         // foto sua no dia a dia
+  fotoFinal: "midia/capa-sem-fundo.webp",      // foto sorrindo no fim, no Contato
 
   sobreTexto: "Sou a Laís, tenho 32 anos, moro em Goiânia e sou mãe do Gustavo. Sou empresária e passei 14 anos trabalhando com vendas, então sei o que faz alguém decidir comprar. Hoje uso essa bagagem para transformar briefing em conteúdo estratégico: vídeos naturais, gravados na vida real, do jeito que o seu cliente usaria o produto.",
 
